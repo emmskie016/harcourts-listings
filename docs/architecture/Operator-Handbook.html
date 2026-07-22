@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Harcourts AI Apps: Operator Handbook</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --navy: #012A5E;
+    --navy-2: #0A3C78;
+    --cyan: #00AEEF;
+    --cyan-soft: #E1F4FD;
+    --ink: #1B2430;
+    --grey: #5A6B7C;
+    --line: #D9E2EC;
+    --paper: #F4F7FA;
+    --ok: #1E9E62;
+    --warn: #C77800;
+    --bad: #C0392B;
+  }
+  html, body { font-family: -apple-system, "Helvetica Neue", Segoe UI, Arial, sans-serif; color: var(--ink); }
+  .page { width: 210mm; min-height: 297mm; padding: 15mm 17mm 13mm; page-break-after: always; position: relative; background: #fff; }
+  .page:last-child { page-break-after: auto; }
+  .foot { position: absolute; bottom: 8mm; left: 17mm; right: 17mm; display: flex; justify-content: space-between; font-size: 8pt; color: var(--grey); border-top: 1px solid var(--line); padding-top: 2mm; }
+  h1 { font-size: 21pt; color: var(--navy); letter-spacing: -0.3px; }
+  h2 { font-size: 15pt; color: var(--navy); margin-bottom: 4mm; padding-bottom: 2mm; border-bottom: 3px solid var(--cyan); display: inline-block; }
+  h3 { font-size: 11pt; color: var(--navy-2); margin: 5mm 0 2mm; }
+  p { font-size: 9.5pt; line-height: 1.55; margin-bottom: 2.5mm; }
+  li { font-size: 9.5pt; line-height: 1.55; margin-bottom: 1.2mm; }
+  ul, ol { margin: 0 0 3mm 5mm; }
+  code, pre { font-family: "SF Mono", Menlo, Consolas, monospace; }
+  code { background: var(--paper); border: 1px solid var(--line); border-radius: 3px; padding: 0.3mm 1.2mm; font-size: 8.6pt; }
+  pre { background: #0E1B2C; color: #D9E8F5; border-radius: 6px; padding: 3.2mm 4mm; font-size: 8.4pt; line-height: 1.5; margin: 2mm 0 3mm; white-space: pre-wrap; word-break: break-all; }
+  pre .c { color: #6E8CA8; }
+  pre .g { color: #6EE7A8; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9pt; }
+  th { background: var(--navy); color: #fff; text-align: left; padding: 2mm 2.5mm; font-size: 8.6pt; }
+  td { border: 1px solid var(--line); padding: 1.8mm 2.5mm; vertical-align: top; line-height: 1.45; }
+  tr:nth-child(even) td { background: var(--paper); }
+  .tag { display: inline-block; font-family: "SF Mono", Menlo, monospace; font-size: 8.4pt; font-weight: 700; padding: 0.6mm 2mm; border-radius: 3px; }
+  .tag.auth { background: #FDE8E6; color: var(--bad); }
+  .tag.bill { background: #FFF3DC; color: var(--warn); }
+  .tag.load { background: #E8F0FE; color: var(--navy-2); }
+  .tag.net  { background: #E7F7EE; color: var(--ok); }
+  .tag.unk  { background: #EEE; color: var(--grey); }
+  .callout { border-left: 4px solid var(--cyan); background: var(--cyan-soft); padding: 2.6mm 3.5mm; border-radius: 0 5px 5px 0; margin: 3mm 0; font-size: 9.3pt; line-height: 1.5; }
+  .callout.red { border-color: var(--bad); background: #FDF0EF; }
+  .callout.amber { border-color: var(--warn); background: #FFF8EA; }
+  .callout b { color: var(--navy); }
+  .step { display: flex; gap: 3.5mm; margin-bottom: 3.2mm; }
+  .stepnum { flex: 0 0 7mm; height: 7mm; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 700; font-size: 10pt; display: flex; align-items: center; justify-content: center; margin-top: 0.5mm; }
+  .stepbody { flex: 1; }
+  .stepbody p { margin-bottom: 1.2mm; }
+  .kv { display: grid; grid-template-columns: 42mm 1fr; gap: 1.4mm 4mm; font-size: 9.2pt; margin: 2mm 0 4mm; }
+  .kv .k { color: var(--grey); }
+  .kv .v { font-family: "SF Mono", Menlo, monospace; font-size: 8.6pt; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  svg { display: block; }
+  svg text { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  .svgmono { font-family: "SF Mono", Menlo, monospace; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ PAGE 1 · COVER ══════════════ -->
+<div class="page" style="background: linear-gradient(160deg, #012A5E 0%, #0A3C78 62%, #0E5FA8 100%); color:#fff; display:flex; flex-direction:column;">
+  <div style="margin-top:30mm;">
+    <div style="font-size:11pt; letter-spacing:4px; text-transform:uppercase; color:#7FD4F7; font-weight:600;">Harcourts Ulverstone &amp; Penguin</div>
+    <div style="font-size:34pt; font-weight:800; line-height:1.12; margin-top:6mm; letter-spacing:-0.5px;">AI Apps<br>Operator Handbook</div>
+    <div style="width:34mm; height:2.2mm; background:var(--cyan); margin:8mm 0;"></div>
+    <div style="font-size:12.5pt; line-height:1.6; max-width:130mm; color:#DCEBF7;">
+      Everything you need to run, check, and repair <b style="color:#fff;">CopyPro</b> (the Sales App writing assistant)
+      and the <b style="color:#fff;">PM Copilot</b> (the Property Management assistant).
+      Both run on one office Mac. This book is your map, your checklist, and your repair manual.
+    </div>
+  </div>
+  <div style="margin-top:auto; display:flex; justify-content:space-between; align-items:flex-end;">
+    <div style="font-size:9.5pt; color:#9FBEDD; line-height:1.7;">
+      Version 1.0 &middot; 22 July 2026<br>
+      Covers: CopyPro backend, PM Copilot backend, tunnels, monitoring, auth recovery
+    </div>
+    <div style="text-align:right; font-size:9.5pt; color:#9FBEDD; line-height:1.7;">
+      Works as a Claude attachment:<br><b style="color:#7FD4F7;">attach this PDF + paste your error code</b>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ PAGE 2 · WHAT YOU'RE RUNNING ══════════════ -->
+<div class="page">
+  <h2>1 &middot; What you are running</h2>
+  <p>Two AI assistants serve the office. Staff use them from a normal browser with their work login. Nobody except you ever touches the machine that powers them.</p>
+
+  <h3>CopyPro (inside the Sales App)</h3>
+  <div class="kv">
+    <div class="k">Who uses it</div><div>Sales consultants and admin staff writing property listings</div>
+    <div class="k">Where they use it</div><div>Sales App (Vercel) &rarr; CopyPro Assistant page</div>
+    <div class="k">What it does</div><div>Chat that writes listing copy in each consultant's voice, saves listings to Supabase, learns from feedback</div>
+    <div class="k">Backend</div><div class="v">Neo &rarr; ~/srv/harcourts-listings &rarr; port 8787</div>
+    <div class="k">Public URL (backend)</div><div class="v">https://vertical-kangaroo-getaway.ngrok-free.dev</div>
+    <div class="k">Error codes start with</div><div class="v">CP-</div>
+  </div>
+
+  <h3>PM Copilot (inside the PM App)</h3>
+  <div class="kv">
+    <div class="k">Who uses it</div><div>Property management staff</div>
+    <div class="k">Where they use it</div><div>PM App &rarr; Copilot chat</div>
+    <div class="k">What it does</div><div>Drafts tenancy and leasing documents, answers PM questions, connects to DocuSign</div>
+    <div class="k">Backend</div><div class="v">Neo &rarr; ~/srv/harcourts-docusign &rarr; port 8788</div>
+    <div class="k">Public URL (backend)</div><div class="v">https://pm.iautomatedev.com</div>
+    <div class="k">Error codes start with</div><div class="v">PM-</div>
+  </div>
+
+  <div class="callout">
+    <b>The one fact that explains most incidents:</b> both apps run the Claude command-line tool on the same Mac,
+    signed into one shared Claude account (<code>hupaccounts@harcourts.com.au</code>, Max subscription).
+    When that login expires, <b>both</b> apps show an AUTH error at the same time, and one re-login fixes both.
+  </div>
+
+  <h3>The machine: "Neo"</h3>
+  <p>A MacBook in the office (hostname <code>Pennys-MacBook-Neo</code>). It must stay powered on, connected to the internet, and logged in as the <code>eli</code> user. You reach it two ways: sitting at it, or over SSH through Tailscale (a private company VPN). Every fix in this book can be done over SSH except one browser click during the auth fix, which you do from your own computer.</p>
+
+  <div class="foot"><span>Harcourts AI Apps: Operator Handbook</span><span>Page 2</span></div>
+</div>
+
+<!-- ══════════════ PAGE 3 · THE MAP ══════════════ -->
+<div class="page">
+  <h2>2 &middot; The map</h2>
+  <p>One Mac powers both apps. Users never see it; they only see the web apps. Follow an arrow from any user down to Anthropic and you have traced a chat message.</p>
+
+  <svg viewBox="0 0 760 610" width="100%" style="margin-top:2mm;">
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5A6B7C"/></marker>
+      <marker id="arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#00AEEF"/></marker>
+    </defs>
+
+    <!-- Users row -->
+    <rect x="60" y="14" width="240" height="52" rx="8" fill="#E1F4FD" stroke="#00AEEF" stroke-width="1.5"/>
+    <text x="180" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="#012A5E">Sales staff</text>
+    <text x="180" y="54" text-anchor="middle" font-size="11" fill="#5A6B7C">any browser, Supabase login</text>
+
+    <rect x="460" y="14" width="240" height="52" rx="8" fill="#E1F4FD" stroke="#00AEEF" stroke-width="1.5"/>
+    <text x="580" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="#012A5E">PM staff</text>
+    <text x="580" y="54" text-anchor="middle" font-size="11" fill="#5A6B7C">any browser, Supabase login</text>
+
+    <!-- Frontends -->
+    <rect x="60" y="96" width="240" height="52" rx="8" fill="#fff" stroke="#012A5E" stroke-width="1.5"/>
+    <text x="180" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#012A5E">Sales App (Vercel)</text>
+    <text x="180" y="136" text-anchor="middle" font-size="11" fill="#5A6B7C">CopyPro Assistant page</text>
+
+    <rect x="460" y="96" width="240" height="52" rx="8" fill="#fff" stroke="#012A5E" stroke-width="1.5"/>
+    <text x="580" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#012A5E">PM App</text>
+    <text x="580" y="136" text-anchor="middle" font-size="11" fill="#5A6B7C">Copilot chat</text>
+
+    <!-- Tunnels -->
+    <rect x="60" y="178" width="240" height="48" rx="8" fill="#F4F7FA" stroke="#5A6B7C" stroke-width="1.2" stroke-dasharray="5 3"/>
+    <text x="180" y="197" text-anchor="middle" font-size="12" font-weight="700" fill="#1B2430">ngrok tunnel</text>
+    <text x="180" y="214" text-anchor="middle" font-size="10" class="svgmono" fill="#5A6B7C">vertical-kangaroo-getaway.ngrok-free.dev</text>
+
+    <rect x="460" y="178" width="240" height="48" rx="8" fill="#F4F7FA" stroke="#5A6B7C" stroke-width="1.2" stroke-dasharray="5 3"/>
+    <text x="580" y="197" text-anchor="middle" font-size="12" font-weight="700" fill="#1B2430">Cloudflare tunnel</text>
+    <text x="580" y="214" text-anchor="middle" font-size="10" class="svgmono" fill="#5A6B7C">pm.iautomatedev.com</text>
+
+    <!-- Neo box -->
+    <rect x="40" y="258" width="680" height="240" rx="12" fill="#012A5E"/>
+    <text x="66" y="288" font-size="15" font-weight="800" fill="#fff">NEO &middot; the office Mac (logged in as eli, always on)</text>
+
+    <rect x="66" y="306" width="300" height="74" rx="8" fill="#0A3C78" stroke="#00AEEF" stroke-width="1.2"/>
+    <text x="216" y="328" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">CopyPro backend</text>
+    <text x="216" y="346" text-anchor="middle" font-size="10.5" class="svgmono" fill="#BFE9FB">~/srv/harcourts-listings &middot; :8787</text>
+    <text x="216" y="364" text-anchor="middle" font-size="10.5" fill="#9FBEDD">FastAPI + WebSocket</text>
+
+    <rect x="394" y="306" width="300" height="74" rx="8" fill="#0A3C78" stroke="#00AEEF" stroke-width="1.2"/>
+    <text x="544" y="328" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">PM Copilot backend</text>
+    <text x="544" y="346" text-anchor="middle" font-size="10.5" class="svgmono" fill="#BFE9FB">~/srv/harcourts-docusign &middot; :8788</text>
+    <text x="544" y="364" text-anchor="middle" font-size="10.5" fill="#9FBEDD">FastAPI + WebSocket</text>
+
+    <rect x="66" y="398" width="628" height="42" rx="8" fill="#00AEEF"/>
+    <text x="380" y="418" text-anchor="middle" font-size="12.5" font-weight="800" fill="#012A5E">claude CLI &middot; spawned fresh for every chat turn (both apps share it)</text>
+    <text x="380" y="433" text-anchor="middle" font-size="10" class="svgmono" fill="#013A63">login stored in ~/.claude/.credentials.json &middot; account: hupaccounts@harcourts.com.au</text>
+
+    <rect x="66" y="452" width="300" height="34" rx="7" fill="#0E1B2C"/>
+    <text x="216" y="473" text-anchor="middle" font-size="10.5" class="svgmono" fill="#BFE9FB">SQLite: chats, messages, learnings</text>
+    <rect x="394" y="452" width="300" height="34" rx="7" fill="#0E1B2C"/>
+    <text x="544" y="473" text-anchor="middle" font-size="10.5" class="svgmono" fill="#BFE9FB">launchd daemons keep it all alive</text>
+
+    <!-- Below Neo -->
+    <rect x="90" y="530" width="250" height="52" rx="8" fill="#fff" stroke="#012A5E" stroke-width="1.5"/>
+    <text x="215" y="552" text-anchor="middle" font-size="12.5" font-weight="700" fill="#012A5E">Supabase (cloud)</text>
+    <text x="215" y="569" text-anchor="middle" font-size="10.5" fill="#5A6B7C">logins &middot; saved listings &middot; grades</text>
+
+    <rect x="420" y="530" width="250" height="52" rx="8" fill="#fff" stroke="#012A5E" stroke-width="1.5"/>
+    <text x="545" y="552" text-anchor="middle" font-size="12.5" font-weight="700" fill="#012A5E">Anthropic (cloud)</text>
+    <text x="545" y="569" text-anchor="middle" font-size="10.5" fill="#5A6B7C">the AI itself &middot; Max subscription</text>
+
+    <!-- arrows -->
+    <line x1="180" y1="66" x2="180" y2="94" stroke="#5A6B7C" stroke-width="1.6" marker-end="url(#ar)"/>
+    <line x1="580" y1="66" x2="580" y2="94" stroke="#5A6B7C" stroke-width="1.6" marker-end="url(#ar)"/>
+    <line x1="180" y1="148" x2="180" y2="176" stroke="#5A6B7C" stroke-width="1.6" marker-end="url(#ar)"/>
+    <line x1="580" y1="148" x2="580" y2="176" stroke="#5A6B7C" stroke-width="1.6" marker-end="url(#ar)"/>
+    <line x1="180" y1="226" x2="196" y2="304" stroke="#00AEEF" stroke-width="2" marker-end="url(#arc)"/>
+    <line x1="580" y1="226" x2="564" y2="304" stroke="#00AEEF" stroke-width="2" marker-end="url(#arc)"/>
+    <line x1="216" y1="380" x2="290" y2="396" stroke="#BFE9FB" stroke-width="1.6"/>
+    <line x1="544" y1="380" x2="470" y2="396" stroke="#BFE9FB" stroke-width="1.6"/>
+    <line x1="215" y1="498" x2="215" y2="528" stroke="#5A6B7C" stroke-width="1.6" marker-end="url(#ar)"/>
+    <line x1="545" y1="498" x2="545" y2="528" stroke="#5A6B7C" stroke-width="1.6" marker-end="url(#ar)"/>
+  </svg>
+
+  <div class="foot"><span>Harcourts AI Apps: Operator Handbook</span><span>Page 3</span></div>
+</div>
+
+<!-- ══════════════ PAGE 4 · WHERE EVERYTHING LIVES ══════════════ -->
+<div class="page">
+  <h2>3 &middot; Where everything lives</h2>
+
+  <h3>Getting onto Neo</h3>
+  <pre><span class="c"># From your own computer (Tailscale must be running and connected):</span>
+ssh eli@pennys-macbook-neo.tail9cb076.ts.net</pre>
+  <p>No password prompt appears: Tailscale itself is the key. If SSH times out, open the Tailscale app on <b>your</b> machine first and check it is connected. That is the cause nine times out of ten.</p>
+
+  <h3>Services on Neo</h3>
+  <table>
+    <tr><th>Service</th><th>launchd label</th><th>Type</th><th>What it does</th></tr>
+    <tr><td>CopyPro backend</td><td><code>com.copypro.backend</code></td><td>System daemon</td><td>Runs the CopyPro API on :8787. Restarts itself if it crashes, starts at boot.</td></tr>
+    <tr><td>CopyPro tunnel</td><td><code>com.copypro.ngrok</code></td><td>System daemon</td><td>Exposes :8787 at the ngrok URL.</td></tr>
+    <tr><td>PM backend</td><td><code>com.harcourts.pm.backend</code></td><td>System daemon</td><td>Runs the PM Copilot API on :8788.</td></tr>
+    <tr><td>PM tunnel</td><td><code>com.harcourts.pm.tunnel</code></td><td>System daemon</td><td>Exposes :8788 at pm.iautomatedev.com.</td></tr>
+    <tr><td>Health check</td><td><code>com.copypro.healthcheck</code></td><td>System daemon</td><td>Every 30 min: checks backends, tunnel, and console user. Logs problems.</td></tr>
+    <tr><td>Keep-warm</td><td><code>com.copypro.keepwarm</code></td><td>Per-user agent</td><td>Every 4 h: exercises the Claude login so its token stays fresh. Logs ALERT when auth is broken.</td></tr>
+  </table>
+
+  <h3>Paths you will actually type</h3>
+  <div class="kv">
+    <div class="k">CopyPro project</div><div class="v">~/srv/harcourts-listings</div>
+    <div class="k">PM project</div><div class="v">~/srv/harcourts-docusign</div>
+    <div class="k">Claude login file</div><div class="v">~/.claude/.credentials.json</div>
+    <div class="k">CopyPro backend log</div><div class="v">~/srv/harcourts-listings/logs/daemon-backend.log</div>
+    <div class="k">Keep-warm log</div><div class="v">~/srv/harcourts-listings/logs/keepwarm.log</div>
+    <div class="k">Health-check log</div><div class="v">~/srv/harcourts-listings/logs/healthcheck.log</div>
+    <div class="k">Daemon reloader</div><div class="v">sudo bash ~/srv/recover.sh</div>
+    <div class="k">Written runbook (in repo)</div><div class="v">~/srv/harcourts-listings/docs/RUNBOOK-auth-recovery.md</div>
+  </div>
+
+  <div class="callout amber">
+    <b>Two rules that keep everything standing:</b> (1) Neo stays logged in as <code>eli</code> at the desktop.
+    If someone switches macOS user, the Claude token stops refreshing and auth will die within hours.
+    (2) Never move the projects back into <code>~/Documents</code>; macOS privacy protection blocks the boot daemons from reading there. They live in <code>~/srv</code> on purpose.
+  </div>
+
+  <div class="foot"><span>Harcourts AI Apps: Operator Handbook</span><span>Page 4</span></div>
+</div>
+
+<!-- ══════════════ PAGE 5 · HEALTH ══════════════ -->
+<div class="page">
+  <h2>4 &middot; Is everything healthy?</h2>
+  <p>Run this whole block on Neo. Green across the board means both apps are fine.</p>
+  <pre>echo "copypro:  $(curl -s -m5 -o /dev/null -w %{http_code} http://127.0.0.1:8787/healthz)"   <span class="c"># want 200</span>
+echo "pm:       $(curl -s -m5 -o /dev/null -w %{http_code} http://127.0.0.1:8788/healthz)"   <span class="c"># want 200</span>
+tail -3 ~/srv/harcourts-listings/logs/keepwarm.log                    <span class="c"># want "ok: pong", never ALERT</span>
+tail -3 ~/srv/harcourts-listings/logs/healthcheck.log                 <span class="c"># empty or "ok" lines is good</span>
+stat -f "%Su" /dev/console                                            <span class="c"># want: eli</span></pre>
+
+  <h3>The guardian stack: what survives what</h3>
+  <svg viewBox="0 0 760 300" width="100%">
+    <rect x="20" y="20" width="470" height="260" rx="10" fill="#012A5E"/>
+    <text x="40" y="48" font-size="14" font-weight="800" fill="#fff">SYSTEM DAEMONS</text>
+    <text x="40" y="66" font-size="11" fill="#9FBEDD">run no matter who is logged in &middot; survive reboot, logout, crashes</text>
+    <rect x="40" y="82" width="200" height="40" rx="6" fill="#0A3C78" stroke="#00AEEF"/>
+    <text x="140" y="106" text-anchor="middle" font-size="11.5" class="svgmono" fill="#fff">com.copypro.backend</text>
+    <rect x="256" y="82" width="200" height="40" rx="6" fill="#0A3C78" stroke="#00AEEF"/>
+    <text x="356" y="106" text-anchor="middle" font-size="11.5" class="svgmono" fill="#fff">com.copypro.ngrok</text>
+    <rect x="40" y="132" width="200" height="40" rx="6" fill="#0A3C78" stroke="#00AEEF"/>
+    <text x="140" y="156" text-anchor="middle" font-size="11.5" class="svgmono" fill="#fff">com.harcourts.pm.backend</text>
+    <rect x="256" y="132" width="200" height="40" rx="6" fill="#0A3C78" stroke="#00AEEF"/>
+    <text x="356" y="156" text-anchor="middle" font-size="11.5" class="svgmono" fill="#fff">com.harcourts.pm.tunnel</text>
+    <rect x="40" y="182" width="416" height="40" rx="6" fill="#0A3C78" stroke="#00AEEF"/>
+    <text x="248" y="206" text-anchor="middle" font-size="11.5" class="svgmono" fill="#fff">com.copypro.healthcheck (watcher, every 30 min)</text>
+    <text x="40" y="252" font-size="11" fill="#7FD4F7">If any of these die, launchd restarts them within seconds.</text>
+    <text x="40" y="268" font-size="11" fill="#7FD4F7">After a reboot they all come back on their own.</text>
+
+    <rect x="510" y="20" width="230" height="260" rx="10" fill="#F4F7FA" stroke="#C77800" stroke-width="1.6"/>
+    <text x="530" y="48" font-size="14" font-weight="800" fill="#1B2430">PER-USER AGENT</text>
+    <text x="530" y="66" font-size="11" fill="#5A6B7C">needs eli logged in at the desk</text>
+    <rect x="530" y="82" width="190" height="46" rx="6" fill="#fff" stroke="#C77800"/>
+    <text x="625" y="102" text-anchor="middle" font-size="11.5" class="svgmono" fill="#1B2430">com.copypro.keepwarm</text>
+    <text x="625" y="118" text-anchor="middle" font-size="10" fill="#5A6B7C">every 4 h: refresh token</text>
+    <text x="530" y="152" font-size="10.5" fill="#5A6B7C">Why per-user: refreshing the</text>
+    <text x="530" y="167" font-size="10.5" fill="#5A6B7C">Claude login needs the macOS</text>
+    <text x="530" y="182" font-size="10.5" fill="#5A6B7C">keychain of a logged-in session.</text>
+    <text x="530" y="197" font-size="10.5" fill="#5A6B7C">A boot daemon cannot reach it.</text>
+    <text x="530" y="226" font-size="10.5" font-weight="700" fill="#C0392B">This is why the console user</text>
+    <text x="530" y="241" font-size="10.5" font-weight="700" fill="#C0392B">must stay eli.</text>
+  </svg>
+
+  <div class="callout">
+    <b>To reload every daemon after changes or weirdness:</b> <code>sudo bash ~/srv/recover.sh</code>
+    (asks for the eli password, reloads all four service daemons, waits, then prints both health codes).
+  </div>
+
+  <div class="foot"><span>Harcourts AI Apps: Operator Handbook</span><span>Page 5</span></div>
+</div>
+
+<!-- ══════════════ PAGE 6 · ERROR CODES + TRIAGE ══════════════ -->
+<div class="page">
+  <h2>5 &middot; Error codes and triage</h2>
+  <p>When an app cannot respond, users see a calm notice with a code like <code>CP-AUTH-01 &middot; session 34baa8 &middot; 2026-07-22 15:48</code>. The prefix names the app (<b>CP</b> = CopyPro, <b>PM</b> = PM Copilot). The middle names the cause. The session prefix and time let you find the full error in the log.</p>
+
+  <table>
+    <tr><th style="width:24mm;">Code</th><th style="width:42mm;">Meaning</th><th>What you do</th></tr>
+    <tr><td><span class="tag auth">*-AUTH-01</span></td><td>Claude login expired or missing</td><td>The monthly fix. Section 6, next page. Fixes both apps at once.</td></tr>
+    <tr><td><span class="tag bill">*-BILL-01</span></td><td>Subscription usage or credit exhausted</td><td>Check the Claude Max plan at claude.ai (billing page for hupaccounts). Usually resolves when the usage window resets.</td></tr>
+    <tr><td><span class="tag load">*-LOAD-01</span></td><td>Anthropic itself is overloaded (529 / 5xx)</td><td>Nothing is broken on our side. Wait a few minutes and retry. Check status.anthropic.com.</td></tr>
+    <tr><td><span class="tag net">*-NET-01</span></td><td>Backend or tunnel unreachable, or timing out</td><td>Run the health block (section 4). If a service is down: <code>sudo bash ~/srv/recover.sh</code>.</td></tr>
+    <tr><td><span class="tag unk">*-UNK-01</span></td><td>Something unclassified</td><td>Grep the backend log by the session prefix and read the real error, or hand it to Claude (section 8).</td></tr>
+  </table>
+
+  <pre><span class="c"># Find the real error behind any code (use the session prefix from the notice):</span>
+grep 34baa8 ~/srv/harcourts-listings/logs/daemon-backend.log | tail -5</pre>
+
+  <h3>Triage at a glance</h3>
+  <svg viewBox="0 0 760 250" width="100%">
+    <defs><marker id="tr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5A6B7C"/></marker></defs>
+    <rect x="290" y="10" width="180" height="44" rx="8" fill="#012A5E"/>
+    <text x="380" y="30" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">User reports a code</text>
+    <text x="380" y="46" text-anchor="middle" font-size="10.5" fill="#9FBEDD">CP-… or PM-…</text>
+
+    <line x1="380" y1="54" x2="80" y2="102" stroke="#5A6B7C" stroke-width="1.5" marker-end="url(#tr)"/>
+    <line x1="380" y1="54" x2="235" y2="102" stroke="#5A6B7C" stroke-width="1.5" marker-end="url(#tr)"/>
+    <line x1="380" y1="54" x2="380" y2="102" stroke="#5A6B7C" stroke-width="1.5" marker-end="url(#tr)"/>
+    <line x1="380" y1="54" x2="527" y2="102" stroke="#5A6B7C" stroke-width="1.5" marker-end="url(#tr)"/>
+    <line x1="380" y1="54" x2="682" y2="102" stroke="#5A6B7C" stroke-width="1.5" marker-end="url(#tr)"/>
+
+    <rect x="14" y="106" width="135" height="38" rx="7" fill="#FDE8E6" stroke="#C0392B"/>
+    <text x="81" y="129" text-anchor="middle" font-size="12" font-weight="700" fill="#C0392B">AUTH</text>
+    <rect x="167" y="106" width="135" height="38" rx="7" fill="#FFF3DC" stroke="#C77800"/>
+    <text x="234" y="129" text-anchor="middle" font-size="12" font-weight="700" fill="#C77800">BILL</text>
+    <rect x="313" y="106" width="135" height="38" rx="7" fill="#E8F0FE" stroke="#0A3C78"/>
+    <text x="380" y="129" text-anchor="middle" font-size="12" font-weight="700" fill="#0A3C78">LOAD</text>
+    <rect x="460" y="106" width="135" height="38" rx="7" fill="#E7F7EE" stroke="#1E9E62"/>
+    <text x="527" y="129" text-anchor="middle" font-size="12" font-weight="700" fill="#1E9E62">NET</text>
+    <rect x="607" y="106" width="140" height="38" rx="7" fill="#EEE" stroke="#5A6B7C"/>
+    <text x="677" y="129" text-anchor="middle" font-size="12" font-weight="700" fill="#5A6B7C">UNK</text>
+
+    <line x1="81" y1="144" x2="81" y2="176" stroke="#5A6B7C" stroke-width="1.5" marker-end="url(#tr)"/>
+    <line x1="234" y1="144" x2="234" y2="176" stroke="#5A6B7C" stroke-width="1.5" marker-end="url(#tr)"/>
+    <line x1="380" y1="144" x2="380" y2="176" stroke="#5A6B7C" stroke-width="1.5" marker-end="url(#tr)"/>
+    <line x1="527" y1="144" x2="527" y2="176" stroke="#5A6B7C" stroke-width="1.5" marker-end="url(#tr)"/>
+    <line x1="677" y1="144" x2="677" y2="176" stroke="#5A6B7C" stroke-width="1.5" marker-end="url(#tr)"/>
+
+    <rect x="14" y="180" width="135" height="56" rx="7" fill="#fff" stroke="#D9E2EC"/>
+    <text x="81" y="202" text-anchor="middle" font-size="10.5" fill="#1B2430">Re-login on Neo</text>
+    <text x="81" y="218" text-anchor="middle" font-size="10.5" font-weight="700" fill="#012A5E">Section 6</text>
+    <rect x="167" y="180" width="135" height="56" rx="7" fill="#fff" stroke="#D9E2EC"/>
+    <text x="234" y="202" text-anchor="middle" font-size="10.5" fill="#1B2430">Check claude.ai</text>
+    <text x="234" y="218" text-anchor="middle" font-size="10.5" fill="#1B2430">billing / usage</text>
+    <rect x="313" y="180" width="135" height="56" rx="7" fill="#fff" stroke="#D9E2EC"/>
+    <text x="380" y="202" text-anchor="middle" font-size="10.5" fill="#1B2430">Wait + retry</text>
+    <text x="380" y="218" text-anchor="middle" font-size="10.5" fill="#1B2430">status.anthropic.com</text>
+    <rect x="460" y="180" width="135" height="56" rx="7" fill="#fff" stroke="#D9E2EC"/>
+    <text x="527" y="202" text-anchor="middle" font-size="10.5" fill="#1B2430">Health block, then</text>
+    <text x="527" y="218" text-anchor="middle" font-size="10.5" class="svgmono" fill="#1B2430">recover.sh</text>
+    <rect x="607" y="180" width="140" height="56" rx="7" fill="#fff" stroke="#D9E2EC"/>
+    <text x="677" y="202" text-anchor="middle" font-size="10.5" fill="#1B2430">Grep the log, or ask</text>
+    <text x="677" y="218" text-anchor="middle" font-size="10.5" fill="#1B2430">Claude (section 8)</text>
+  </svg>
+
+  <div class="foot"><span>Harcourts AI Apps: Operator Handbook</span><span>Page 6</span></div>
+</div>
+
+<!-- ══════════════ PAGE 7 · THE MONTHLY FIX, PART 1 ══════════════ -->
+<div class="page">
+  <h2>6 &middot; The monthly fix: <span class="tag auth" style="font-size:12pt;">AUTH-01</span> expired login</h2>
+  <p>This is the incident you will actually meet. The shared Claude login lives in a file on Neo and its deeper "refresh token" dies roughly <b>once a month</b> (observed: 17 June, 16 July). When it does, both apps show AUTH-01 on every message, and the keep-warm log fills with ALERT lines. The fix is a fresh login. It takes about two minutes and fixes both apps at once.</p>
+
+  <h3>Why it happens (30 seconds of theory)</h3>
+  <svg viewBox="0 0 760 168" width="100%">
+    <defs><marker id="lf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#5A6B7C"/></marker></defs>
+    <rect x="10" y="24" width="160" height="58" rx="8" fill="#E7F7EE" stroke="#1E9E62" stroke-width="1.5"/>
+    <text x="90" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E9E62">Interactive login</text>
+    <text x="90" y="66" text-anchor="middle" font-size="10" fill="#5A6B7C">writes credentials.json</text>
+    <line x1="170" y1="53" x2="204" y2="53" stroke="#5A6B7C" stroke-width="1.6" marker-end="url(#lf)"/>
+    <rect x="208" y="24" width="170" height="58" rx="8" fill="#E1F4FD" stroke="#00AEEF" stroke-width="1.5"/>
+    <text x="293" y="44" text-anchor="middle" font-size="11.5" font-weight="700" fill="#012A5E">Access token</text>
+    <text x="293" y="60" text-anchor="middle" font-size="10" fill="#5A6B7C">lives ~8 hours</text>
+    <text x="293" y="74" text-anchor="middle" font-size="10" fill="#5A6B7C">keep-warm renews it every 4 h</text>
+    <line x1="378" y1="53" x2="412" y2="53" stroke="#5A6B7C" stroke-width="1.6" marker-end="url(#lf)"/>
+    <rect x="416" y="24" width="170" height="58" rx="8" fill="#FFF3DC" stroke="#C77800" stroke-width="1.5"/>
+    <text x="501" y="44" text-anchor="middle" font-size="11.5" font-weight="700" fill="#C77800">Refresh token</text>
+    <text x="501" y="60" text-anchor="middle" font-size="10" fill="#5A6B7C">lives ~1 month</text>
+    <text x="501" y="74" text-anchor="middle" font-size="10" fill="#5A6B7C">nothing can renew this one</text>
+    <line x1="586" y1="53" x2="620" y2="53" stroke="#5A6B7C" stroke-width="1.6" marker-end="url(#lf)"/>
+    <rect x="624" y="24" width="126" height="58" rx="8" fill="#FDE8E6" stroke="#C0392B" stroke-width="1.5"/>
+    <text x="687" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="#C0392B">AUTH-01</text>
+    <text x="687" y="66" text-anchor="middle" font-size="10" fill="#5A6B7C">both apps, every turn</text>
+    <path d="M 687 82 L 687 132 L 90 132 L 90 86" fill="none" stroke="#1E9E62" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#lf)"/>
+    <text x="388" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#1E9E62">the fix: do a fresh interactive login (below), and the cycle starts again</text>
+  </svg>
+
+  <h3>The fix, step by step</h3>
+
+  <div class="step"><div class="stepnum">1</div><div class="stepbody">
+    <p><b>SSH into Neo</b> from your own computer (Tailscale connected):</p>
+    <pre>ssh eli@pennys-macbook-neo.tail9cb076.ts.net</pre>
+  </div></div>
+
+  <div class="step"><div class="stepnum">2</div><div class="stepbody">
+    <p><b>Rule out the one other cause first.</b> A stray token pasted into the config file causes identical symptoms. Expect this command to print <b>nothing</b>:</p>
+    <pre>grep -nE '^(CLAUDE_CODE_OAUTH_TOKEN|ANTHROPIC_API_KEY)=' ~/srv/harcourts-listings/.env</pre>
+    <p>If it does print a line, delete that line from <code>.env</code> (it poisons the login), then continue.</p>
+  </div></div>
+
+  <div class="step"><div class="stepnum">3</div><div class="stepbody">
+    <p><b>Start the login.</b> Still in the SSH session:</p>
+    <pre>cd ~/srv/harcourts-listings
+claude</pre>
+    <p>If it asks about trusting the folder, choose <b>"Yes, I trust this folder"</b>. Then type <code>/login</code> and press Enter if a login does not start on its own.</p>
+  </div></div>
+
+  <div class="foot"><span>Harcourts AI Apps: Operator Handbook</span><span>Page 7</span></div>
+</div>
+
+<!-- ══════════════ PAGE 8 · THE MONTHLY FIX, PART 2 ══════════════ -->
+<div class="page">
+  <h2>6 &middot; The monthly fix (continued)</h2>
+
+  <div class="step"><div class="stepnum">4</div><div class="stepbody">
+    <p><b>Choose "Claude account".</b> When it offers login methods, pick the Claude account / subscription option, <b>not</b> the API key option. It prints a long <code>https://claude.com/…oauth/authorize…</code> link.</p>
+  </div></div>
+
+  <div class="step"><div class="stepnum">5</div><div class="stepbody">
+    <p><b>Authorize in your browser.</b> Copy that link into a browser where you are signed in to claude.ai as <code>hupaccounts@harcourts.com.au</code> (the Max account; credentials are in the office password manager). Click <b>Authorize</b>. The page shows a long code ending in <code>#…</code>.</p>
+  </div></div>
+
+  <div class="step"><div class="stepnum">6</div><div class="stepbody">
+    <p><b>Paste the code back</b> into the SSH terminal at the "Paste code here" prompt and press Enter. You should see <b>"Login successful"</b>. Press Ctrl+C twice to leave the Claude chat.</p>
+  </div></div>
+
+  <div class="step"><div class="stepnum">7</div><div class="stepbody">
+    <p><b>Verify. All three checks, in order:</b></p>
+    <pre>claude --print "say OK"                                   <span class="c"># want: OK</span>
+( cd ~/srv/harcourts-listings; set -a; . ./.env; set +a; \
+  claude --print "say OK" )                                <span class="c"># want: OK</span>
+bash ~/srv/harcourts-listings/scripts/launchd/keepwarm.sh \
+  &amp;&amp; tail -1 ~/srv/harcourts-listings/logs/keepwarm.log   <span class="c"># want: ok: pong</span></pre>
+    <p>The second check repeats the first through the backend's exact environment, so it proves what the app itself will see. All three pass: <b>done, both apps work immediately.</b> Ask the user to resend their message.</p>
+  </div></div>
+
+  <div class="callout">
+    <b>No restart needed.</b> Each chat turn launches a fresh <code>claude</code> process that reads the login file at that moment. The instant the file is fresh, the very next message works. Restarting the backends here is wasted downtime.
+  </div>
+
+  <div class="callout red">
+    <b>Do not try these "shortcuts". They are proven dead ends on this setup:</b>
+    <ul style="margin:1.5mm 0 0 5mm;">
+      <li><code>claude setup-token</code>: produces a token the API rejects ("Invalid bearer token").</li>
+      <li><code>claude auth login</code>: fails with a 400 (requests a permission this account cannot grant).</li>
+      <li>Pasting any token into <code>.env</code>: it overrides the real login and breaks every message (this exact mistake caused a full outage on 19 June 2026).</li>
+    </ul>
+    The plain interactive <code>claude</code> login above is the only method that works. It has worked every time.
+  </div>
+
+  <h3>How you will know it is time again</h3>
+  <ul>
+    <li>A user sends you <span class="tag auth">CP-AUTH-01</span> or <span class="tag auth">PM-AUTH-01</span>, or</li>
+    <li><code>tail ~/srv/harcourts-listings/logs/keepwarm.log</code> shows <code>ALERT auth-failing … OAuth access token has expired</code> repeating every 4 hours.</li>
+  </ul>
+  <p>Either signal means the same thing and the same two-minute fix. Expect it roughly monthly. If the monthly ritual ever becomes annoying, the permanent alternative is switching to an Anthropic API key (never expires, but moves billing from the Max subscription to pay-per-use). Ask Claude about "switching CopyPro to an API key" with this PDF attached.</p>
+
+  <div class="foot"><span>Harcourts AI Apps: Operator Handbook</span><span>Page 8</span></div>
+</div>
+
+<!-- ══════════════ PAGE 9 · TRAPS ══════════════ -->
+<div class="page">
+  <h2>7 &middot; The traps (read once, avoid forever)</h2>
+  <p>Each of these caused a real outage or a real multi-hour debugging session. They are the expensive lessons this handbook exists to save you from.</p>
+
+  <table>
+    <tr><th style="width:52mm;">Never do this</th><th>Why</th></tr>
+    <tr>
+      <td><b>Put a token or API key in <code>~/srv/harcourts-listings/.env</code></b> (any line starting <code>CLAUDE_CODE_OAUTH_TOKEN=</code> or <code>ANTHROPIC_API_KEY=</code>)</td>
+      <td>The backend loads <code>.env</code> and that value silently overrides the real login file. If the value is stale, every message fails with 401 while everything else looks healthy. This is always the first thing to check when auth misbehaves.</td>
+    </tr>
+    <tr>
+      <td><b>Log Neo out of the <code>eli</code> user, or switch macOS user at the desk</b></td>
+      <td>Token refresh needs the logged-in user's keychain. Console user changes to someone else: refresh stops, auth dies within about 8 hours. The health check logs <code>console=&lt;name&gt;</code> as your early warning.</td>
+    </tr>
+    <tr>
+      <td><b>Use <code>claude setup-token</code> or <code>claude auth login</code> to fix auth</b></td>
+      <td>Both fail on this account in non-obvious ways (rejected token; 400 on an unavailable permission). Hours were lost proving this. Only the plain interactive login works.</td>
+    </tr>
+    <tr>
+      <td><b>Move the projects back under <code>~/Documents</code></b></td>
+      <td>macOS privacy protection (TCC) blocks boot daemons from reading Documents. The apps would work while someone is logged in and die on the next reboot. They live in <code>~/srv</code> deliberately.</td>
+    </tr>
+    <tr>
+      <td><b>Run the backend by hand in a terminal window</b> (e.g. <code>uvicorn …</code> in your SSH session)</td>
+      <td>It dies when your session closes, and it can fight the system daemon for the port. The daemons own the backends; if one is down use <code>sudo bash ~/srv/recover.sh</code>.</td>
+    </tr>
+    <tr>
+      <td><b>Set <code>REQUIRE_AUTH=false</code> in <code>.env</code> outside of testing</b></td>
+      <td>It disables staff login checks on the backend. The tunnel URL is public; auth is the only gate.</td>
+    </tr>
+    <tr>
+      <td><b>Commit or share <code>.env</code>, the login file, or transcript files</b></td>
+      <td>They contain live secrets. <code>.env</code> is gitignored on purpose. If a secret does leak, revoke it at the source (claude.ai devices page or the key's console) and re-login.</td>
+    </tr>
+  </table>
+
+  <div class="callout amber">
+    <b>Sleep and power:</b> Neo's system sleep is disabled by the daemon installer. If the machine is ever replaced or macOS is reinstalled, run <code>sudo bash ~/srv/install-daemon.sh</code> once as eli at the desk: it relocates the projects, installs all daemons, and disables sleep in one pass.
+  </div>
+
+  <div class="foot"><span>Harcourts AI Apps: Operator Handbook</span><span>Page 9</span></div>
+</div>
+
+<!-- ══════════════ PAGE 10 · OTHER RECOVERIES ══════════════ -->
+<div class="page">
+  <h2>8 &middot; Other recoveries</h2>
+
+  <h3>A backend or tunnel is down (NET-01, or health checks not 200)</h3>
+  <pre><span class="c"># See what is actually running:</span>
+pgrep -fl uvicorn ; pgrep -fl "ngrok|cloudflared"
+<span class="c"># Reload all four service daemons (asks for eli password):</span>
+sudo bash ~/srv/recover.sh
+<span class="c"># It waits, then prints both health codes. Want 200 and 200.</span></pre>
+
+  <h3>Neo rebooted (power cut, update)</h3>
+  <p>Everything restarts on its own: the four service daemons come up at boot. Two things to verify after any reboot:</p>
+  <pre>stat -f "%Su" /dev/console          <span class="c"># someone must log Neo back in as eli at the desk</span>
+tail -2 ~/srv/harcourts-listings/logs/keepwarm.log   <span class="c"># next run should say "ok: pong"</span></pre>
+  <p>If nobody logs the desktop back in as eli, the apps still run, but the token refresh is dead and AUTH-01 will arrive within hours.</p>
+
+  <h3>A user reports something odd that is not an error code</h3>
+  <ol>
+    <li>Get the approximate time and what they typed.</li>
+    <li>Grep the right backend log around that time: <code>grep -i error ~/srv/harcourts-listings/logs/daemon-backend.log | tail -20</code> (PM equivalent lives under <code>~/srv/harcourts-docusign/logs/</code>).</li>
+    <li>If it is not obvious in five minutes, hand it to Claude with this PDF (next section). Do not guess-restart things first; the logs are the evidence and restarts can erase the trail.</li>
+  </ol>
+
+  <h3>Deploying a code change (when a developer hands you one)</h3>
+  <pre>ssh eli@pennys-macbook-neo.tail9cb076.ts.net
+cd ~/srv/harcourts-listings &amp;&amp; git pull        <span class="c"># or ~/srv/harcourts-docusign</span>
+<span class="c"># then restart just that backend; the daemon brings it back with the new code:</span>
+pkill -f "uvicorn services.backend.app.main"     <span class="c"># CopyPro</span>
+<span class="c"># pkill -f "harcourts-docusign/.venv"           # PM variant</span>
+sleep 12 &amp;&amp; curl -s http://127.0.0.1:8787/healthz</pre>
+
+  <div class="callout">
+    <b>Escalation order when you are stuck:</b> (1) this handbook's matching section, (2) the in-repo runbook
+    <code>~/srv/harcourts-listings/docs/RUNBOOK-auth-recovery.md</code>, (3) Claude with this PDF attached (next page),
+    (4) the previous operator.
+  </div>
+
+  <div class="foot"><span>Harcourts AI Apps: Operator Handbook</span><span>Page 10</span></div>
+</div>
+
+<!-- ══════════════ PAGE 11 · USING THIS PDF WITH CLAUDE ══════════════ -->
+<div class="page">
+  <h2>9 &middot; Using this PDF with Claude</h2>
+  <p>This document is written to be machine-readable context. When anything goes wrong, open a Claude chat (claude.ai, or Claude Code in a terminal), <b>attach this PDF</b>, and describe the problem. Claude then knows the whole system: the machine, the paths, the daemons, the error codes, and the exact fixes, and can walk you through repair step by step or drive it over SSH if you are using Claude Code on a machine with Tailscale access.</p>
+
+  <h3>Copy-paste prompt template</h3>
+  <pre>I operate the Harcourts AI apps described in the attached handbook.
+A user reported this error code: <span class="g">CP-AUTH-01 &middot; session 34baa8 &middot; 2026-07-22 15:48</span>
+
+What I have already tried: <span class="g">nothing yet</span>
+Extra detail: <span class="g">(paste any log lines here, or "none")</span>
+
+Please diagnose using the handbook and walk me through the fix
+one step at a time. I can SSH into Neo. Wait for my output after
+each command before giving the next one.</pre>
+
+  <h3>What to include for the fastest diagnosis</h3>
+  <ul>
+    <li><b>The full error line</b>: code + session prefix + timestamp (screenshot or text).</li>
+    <li><b>Which app</b>: Sales App / CopyPro or PM App / Copilot (the code prefix already says, but confirm).</li>
+    <li><b>Scope</b>: one user or everyone? One message or every message?</li>
+    <li><b>Log lines if you have them</b>: the grep command on page 6 pulls the real error by session prefix.</li>
+  </ul>
+
+  <h3>Ground rules when Claude drives</h3>
+  <ul>
+    <li>Never paste passwords, tokens, or the contents of <code>.env</code> or <code>credentials.json</code> into the chat. Claude never needs the values; names and error text are enough.</li>
+    <li>The one step Claude cannot do for you is clicking <b>Authorize</b> during the auth fix: that click must come from a browser signed in as the office Claude account.</li>
+    <li>If a suggestion contradicts the "traps" table on page 9, the traps table wins. Say so in the chat.</li>
+    <li>Prefer read-only diagnosis first (the health block, log greps) before anything that restarts services.</li>
+  </ul>
+
+  <div class="callout">
+    <b>Tip:</b> for recurring work, keep a copy of this PDF somewhere you can reach from your phone.
+    The auth fix has been done entirely from a phone browser plus a laptop SSH window before. Total time: about two minutes.
+  </div>
+
+  <div class="foot"><span>Harcourts AI Apps: Operator Handbook</span><span>Page 11</span></div>
+</div>
+
+<!-- ══════════════ PAGE 12 · DAY-0 + CRIB SHEET ══════════════ -->
+<div class="page">
+  <h2>10 &middot; Day-0 checklist and crib sheet</h2>
+
+  <h3>Access you must have before the handover ends</h3>
+  <table>
+    <tr><th style="width:46mm;">Access</th><th>How to confirm you have it</th></tr>
+    <tr><td>Tailscale (company tailnet)</td><td>Tailscale app on your machine shows connected; <code>ssh eli@pennys-macbook-neo.tail9cb076.ts.net</code> gives you a prompt with no password.</td></tr>
+    <tr><td>claude.ai office account</td><td>You can sign in as <code>hupaccounts@harcourts.com.au</code> from the office password manager. Required for the monthly Authorize click. Also confirm you can see its billing/usage page.</td></tr>
+    <tr><td>Neo eli password</td><td>You can run <code>sudo</code> on Neo (needed for <code>recover.sh</code> and daemon installs) and log the desktop in as eli after a reboot.</td></tr>
+    <tr><td>Supabase (HUP Database)</td><td>You can open the project and see the <code>copypro_listings</code> table.</td></tr>
+    <tr><td>Vercel (Sales App) + PM App hosting</td><td>You can see deployments and environment variables for both frontends.</td></tr>
+    <tr><td>GitHub repos</td><td>Pull access to <code>harcourts-listings</code> and <code>harcourts-docusign</code>.</td></tr>
+    <tr><td>This PDF</td><td>Stored where you can reach it from any device, including your phone.</td></tr>
+  </table>
+
+  <h3>Crib sheet</h3>
+  <pre><span class="c"># ── connect ──────────────────────────────────────────────────────────</span>
+ssh eli@pennys-macbook-neo.tail9cb076.ts.net
+
+<span class="c"># ── health (run all five lines; see page 5 for expected output) ──────</span>
+echo "copypro: $(curl -s -m5 -o /dev/null -w %{http_code} http://127.0.0.1:8787/healthz)"
+echo "pm:      $(curl -s -m5 -o /dev/null -w %{http_code} http://127.0.0.1:8788/healthz)"
+tail -3 ~/srv/harcourts-listings/logs/keepwarm.log
+tail -3 ~/srv/harcourts-listings/logs/healthcheck.log
+stat -f "%Su" /dev/console
+
+<span class="c"># ── find the real error behind a user's code ─────────────────────────</span>
+grep &lt;session-prefix&gt; ~/srv/harcourts-listings/logs/daemon-backend.log | tail -5
+
+<span class="c"># ── the monthly auth fix (full detail: pages 7 and 8) ────────────────</span>
+<span class="c"># first: shadow-token check, must print nothing</span>
+grep -nE '^(CLAUDE_CODE_OAUTH_TOKEN|ANTHROPIC_API_KEY)=' ~/srv/harcourts-listings/.env
+cd ~/srv/harcourts-listings &amp;&amp; claude   <span class="c"># /login → Claude account → authorize → paste code</span>
+claude --print "say OK"                  <span class="c"># want: OK</span>
+
+<span class="c"># ── reload all service daemons ───────────────────────────────────────</span>
+sudo bash ~/srv/recover.sh</pre>
+
+  <p style="margin-top:4mm; color:var(--grey); font-size:8.8pt;">
+    Written 22 July 2026 from the live configuration, after operating both apps through real incidents.
+    Companion references inside the repos: <code>docs/RUNBOOK-auth-recovery.md</code> and <code>scripts/launchd/README.md</code>
+    in harcourts-listings. If reality and this handbook ever disagree, trust reality, then update the handbook.
+  </p>
+
+  <div class="foot"><span>Harcourts AI Apps: Operator Handbook</span><span>Page 12</span></div>
+</div>
+
+</body>
+</html>
