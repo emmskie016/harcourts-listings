@@ -35,7 +35,7 @@ sleep 6
 curl -sS http://127.0.0.1:8787/healthz     # expect {"ok":true,...}
 ```
 
-CopyPro works the moment `claude --print` returns `OK` — the ngrok tunnel stays up on its own.
+CopyPro works the moment `claude --print` returns `OK` — the Cloudflare tunnel (`copypro.hup.net.au`) stays up on its own.
 
 ---
 
@@ -52,7 +52,7 @@ CopyPro works the moment `claude --print` returns `OK` — the ngrok tunnel stay
 stat -f "%Su" /dev/console        # want: eli
 
 # Is the tunnel up?
-pgrep -fl ngrok || echo "tunnel down — see Prevention below to load the launchd job"
+pgrep -fl "cloudflared tunnel" || echo "tunnel down — kickstart it: launchctl kickstart -k gui/$(id -u)/com.harcourts.neo.tunnel"
 ```
 
 ---
@@ -70,7 +70,7 @@ Only the **plain interactive `claude` login** ("Claude account" picker) requests
 
 ## Prevention (already set up)
 
-1. **Auto-restart on reboot/crash/sleep** — handled by the **system LaunchDaemons** in `/Library/LaunchDaemons` (installed via `~/srv/install-daemon.sh`): `com.copypro.backend`, `com.copypro.ngrok`, `com.harcourts.pm.backend`, `com.harcourts.pm.tunnel`. They run as `eli`, `RunAtLoad` + `KeepAlive`, **independent of who is logged in**. To reload them: `sudo bash ~/srv/recover.sh`.
+1. **Auto-restart on reboot/crash/sleep** — the two backends are **system LaunchDaemons** in `/Library/LaunchDaemons` (installed via `~/srv/install-daemon.sh`): `com.copypro.backend` and `com.harcourts.pm.backend`. They run as `eli`, `RunAtLoad` + `KeepAlive`, independent of who is logged in. To reload them: `sudo bash ~/srv/recover.sh`. **The tunnel changed 2026-07-22:** both public URLs (`pm.hup.net.au` and `copypro.hup.net.au`) now ride ONE Cloudflare tunnel (`harcourts-neo`, in Brad's Cloudflare account) run by the **per-user LaunchAgent `com.harcourts.neo.tunnel`** (`~/Library/LaunchAgents/`, token at `~/.cloudflared/brad-tunnel-token`). Being per-user, it starts at eli's GUI login, which Neo keeps anyway for token refresh. The old `com.copypro.ngrok` and `com.harcourts.pm.tunnel` system daemons are retired; ngrok and `pm.iautomatedev.com` are dead.
 2. **Keep-warm token refresh** — `com.copypro.keepwarm` (per-user LaunchAgent) runs `claude --print` every ~4 hours as `eli`, refreshing the login token before its ~8-hour expiry so it never dies idle. Logs to `logs/keepwarm.log` (every line should say `ok: pong`).
 3. **Health monitor** — `com.copypro.healthcheck` (**system** LaunchDaemon, runs regardless of login) checks `/healthz` + console user + tunnel every 30 min; logs failures to `logs/healthcheck.log`. A `console != eli` line is the early warning that the token is about to fail.
 4. **Keep `eli` as the console user** on Neo. The keep-warm refresh needs `eli`'s login-session keychain; if Neo switches to another user, refresh stops working and you're back to a manual login.
@@ -90,7 +90,7 @@ error is in the backend log; grep it by the session prefix:
 | `*-AUTH-01` | Claude login token invalid / expired / missing | Re-login on Neo (the TL;DR fix above) |
 | `*-BILL-01` | Subscription credit / quota exhausted | Check the Claude plan / Agent-SDK pool |
 | `*-LOAD-01` | Anthropic overloaded (529 / 5xx) | Transient — ask the user to retry in a minute |
-| `*-NET-01` | Backend / tunnel unreachable or timing out | Check the system daemon + ngrok/cloudflare tunnel |
+| `*-NET-01` | Backend / tunnel unreachable or timing out | Check the backend daemon + the `com.harcourts.neo.tunnel` Cloudflare tunnel agent |
 | `*-UNK-01` | Unclassified failure | grep the log by the session prefix for the full error |
 
 Classifier + code builder: CopyPro `services/backend/app/main.py` (`_classify_fatal`

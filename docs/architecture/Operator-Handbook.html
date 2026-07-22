@@ -77,7 +77,7 @@
   </div>
   <div style="margin-top:auto; display:flex; justify-content:space-between; align-items:flex-end;">
     <div style="font-size:9.5pt; color:#9FBEDD; line-height:1.7;">
-      Version 1.0 &middot; 22 July 2026<br>
+      Version 1.1 &middot; 22 July 2026 &middot; tunnels moved to Brad's Cloudflare<br>
       Covers: CopyPro backend, PM Copilot backend, tunnels, monitoring, auth recovery
     </div>
     <div style="text-align:right; font-size:9.5pt; color:#9FBEDD; line-height:1.7;">
@@ -97,7 +97,7 @@
     <div class="k">Where they use it</div><div>Sales App (Vercel) &rarr; CopyPro Assistant page</div>
     <div class="k">What it does</div><div>Chat that writes listing copy in each consultant's voice, saves listings to Supabase, learns from feedback</div>
     <div class="k">Backend</div><div class="v">Neo &rarr; ~/srv/harcourts-listings &rarr; port 8787</div>
-    <div class="k">Public URL (backend)</div><div class="v">https://vertical-kangaroo-getaway.ngrok-free.dev</div>
+    <div class="k">Public URL (backend)</div><div class="v">https://copypro.hup.net.au</div>
     <div class="k">Error codes start with</div><div class="v">CP-</div>
   </div>
 
@@ -107,7 +107,7 @@
     <div class="k">Where they use it</div><div>PM App &rarr; Copilot chat</div>
     <div class="k">What it does</div><div>Drafts tenancy and leasing documents, answers PM questions, connects to DocuSign</div>
     <div class="k">Backend</div><div class="v">Neo &rarr; ~/srv/harcourts-docusign &rarr; port 8788</div>
-    <div class="k">Public URL (backend)</div><div class="v">https://pm.iautomatedev.com</div>
+    <div class="k">Public URL (backend)</div><div class="v">https://pm.hup.net.au</div>
     <div class="k">Error codes start with</div><div class="v">PM-</div>
   </div>
 
@@ -154,12 +154,12 @@
 
     <!-- Tunnels -->
     <rect x="60" y="178" width="240" height="48" rx="8" fill="#F4F7FA" stroke="#5A6B7C" stroke-width="1.2" stroke-dasharray="5 3"/>
-    <text x="180" y="197" text-anchor="middle" font-size="12" font-weight="700" fill="#1B2430">ngrok tunnel</text>
-    <text x="180" y="214" text-anchor="middle" font-size="10" class="svgmono" fill="#5A6B7C">vertical-kangaroo-getaway.ngrok-free.dev</text>
+    <text x="180" y="197" text-anchor="middle" font-size="12" font-weight="700" fill="#1B2430">Cloudflare tunnel &middot; harcourts-neo</text>
+    <text x="180" y="214" text-anchor="middle" font-size="10" class="svgmono" fill="#5A6B7C">copypro.hup.net.au</text>
 
     <rect x="460" y="178" width="240" height="48" rx="8" fill="#F4F7FA" stroke="#5A6B7C" stroke-width="1.2" stroke-dasharray="5 3"/>
-    <text x="580" y="197" text-anchor="middle" font-size="12" font-weight="700" fill="#1B2430">Cloudflare tunnel</text>
-    <text x="580" y="214" text-anchor="middle" font-size="10" class="svgmono" fill="#5A6B7C">pm.iautomatedev.com</text>
+    <text x="580" y="197" text-anchor="middle" font-size="12" font-weight="700" fill="#1B2430">Cloudflare tunnel &middot; harcourts-neo</text>
+    <text x="580" y="214" text-anchor="middle" font-size="10" class="svgmono" fill="#5A6B7C">pm.hup.net.au</text>
 
     <!-- Neo box -->
     <rect x="40" y="258" width="680" height="240" rx="12" fill="#012A5E"/>
@@ -222,9 +222,8 @@ ssh eli@pennys-macbook-neo.tail9cb076.ts.net</pre>
   <table>
     <tr><th>Service</th><th>launchd label</th><th>Type</th><th>What it does</th></tr>
     <tr><td>CopyPro backend</td><td><code>com.copypro.backend</code></td><td>System daemon</td><td>Runs the CopyPro API on :8787. Restarts itself if it crashes, starts at boot.</td></tr>
-    <tr><td>CopyPro tunnel</td><td><code>com.copypro.ngrok</code></td><td>System daemon</td><td>Exposes :8787 at the ngrok URL.</td></tr>
+    <tr><td>Tunnel (both apps)</td><td><code>com.harcourts.neo.tunnel</code></td><td>Per-user agent</td><td>One Cloudflare tunnel (Brad's Cloudflare account) exposing :8787 at copypro.hup.net.au and :8788 at pm.hup.net.au. Token file: <code>~/.cloudflared/brad-tunnel-token</code>.</td></tr>
     <tr><td>PM backend</td><td><code>com.harcourts.pm.backend</code></td><td>System daemon</td><td>Runs the PM Copilot API on :8788.</td></tr>
-    <tr><td>PM tunnel</td><td><code>com.harcourts.pm.tunnel</code></td><td>System daemon</td><td>Exposes :8788 at pm.iautomatedev.com.</td></tr>
     <tr><td>Health check</td><td><code>com.copypro.healthcheck</code></td><td>System daemon</td><td>Every 30 min: checks backends, tunnel, and console user. Logs problems.</td></tr>
     <tr><td>Keep-warm</td><td><code>com.copypro.keepwarm</code></td><td>Per-user agent</td><td>Every 4 h: exercises the Claude login so its token stays fresh. Logs ALERT when auth is broken.</td></tr>
   </table>
@@ -268,11 +267,7 @@ stat -f "%Su" /dev/console                                            <span clas
     <rect x="40" y="82" width="200" height="40" rx="6" fill="#0A3C78" stroke="#00AEEF"/>
     <text x="140" y="106" text-anchor="middle" font-size="11.5" class="svgmono" fill="#fff">com.copypro.backend</text>
     <rect x="256" y="82" width="200" height="40" rx="6" fill="#0A3C78" stroke="#00AEEF"/>
-    <text x="356" y="106" text-anchor="middle" font-size="11.5" class="svgmono" fill="#fff">com.copypro.ngrok</text>
-    <rect x="40" y="132" width="200" height="40" rx="6" fill="#0A3C78" stroke="#00AEEF"/>
-    <text x="140" y="156" text-anchor="middle" font-size="11.5" class="svgmono" fill="#fff">com.harcourts.pm.backend</text>
-    <rect x="256" y="132" width="200" height="40" rx="6" fill="#0A3C78" stroke="#00AEEF"/>
-    <text x="356" y="156" text-anchor="middle" font-size="11.5" class="svgmono" fill="#fff">com.harcourts.pm.tunnel</text>
+    <text x="356" y="106" text-anchor="middle" font-size="11.5" class="svgmono" fill="#fff">com.harcourts.pm.backend</text>
     <rect x="40" y="182" width="416" height="40" rx="6" fill="#0A3C78" stroke="#00AEEF"/>
     <text x="248" y="206" text-anchor="middle" font-size="11.5" class="svgmono" fill="#fff">com.copypro.healthcheck (watcher, every 30 min)</text>
     <text x="40" y="252" font-size="11" fill="#7FD4F7">If any of these die, launchd restarts them within seconds.</text>
@@ -284,17 +279,19 @@ stat -f "%Su" /dev/console                                            <span clas
     <rect x="530" y="82" width="190" height="46" rx="6" fill="#fff" stroke="#C77800"/>
     <text x="625" y="102" text-anchor="middle" font-size="11.5" class="svgmono" fill="#1B2430">com.copypro.keepwarm</text>
     <text x="625" y="118" text-anchor="middle" font-size="10" fill="#5A6B7C">every 4 h: refresh token</text>
-    <text x="530" y="152" font-size="10.5" fill="#5A6B7C">Why per-user: refreshing the</text>
-    <text x="530" y="167" font-size="10.5" fill="#5A6B7C">Claude login needs the macOS</text>
-    <text x="530" y="182" font-size="10.5" fill="#5A6B7C">keychain of a logged-in session.</text>
-    <text x="530" y="197" font-size="10.5" fill="#5A6B7C">A boot daemon cannot reach it.</text>
-    <text x="530" y="226" font-size="10.5" font-weight="700" fill="#C0392B">This is why the console user</text>
-    <text x="530" y="241" font-size="10.5" font-weight="700" fill="#C0392B">must stay eli.</text>
+    <rect x="530" y="134" width="190" height="46" rx="6" fill="#fff" stroke="#C77800"/>
+    <text x="625" y="154" text-anchor="middle" font-size="11" class="svgmono" fill="#1B2430">com.harcourts.neo.tunnel</text>
+    <text x="625" y="170" text-anchor="middle" font-size="10" fill="#5A6B7C">the public tunnel, both URLs</text>
+    <text x="530" y="198" font-size="10.5" fill="#5A6B7C">Why per-user: token refresh needs</text>
+    <text x="530" y="212" font-size="10.5" fill="#5A6B7C">the logged-in keychain; both start</text>
+    <text x="530" y="226" font-size="10.5" fill="#5A6B7C">at eli's login, which Neo keeps.</text>
+    <text x="530" y="252" font-size="10.5" font-weight="700" fill="#C0392B">This is why the console user</text>
+    <text x="530" y="266" font-size="10.5" font-weight="700" fill="#C0392B">must stay eli.</text>
   </svg>
 
   <div class="callout">
     <b>To reload every daemon after changes or weirdness:</b> <code>sudo bash ~/srv/recover.sh</code>
-    (asks for the eli password, reloads all four service daemons, waits, then prints both health codes).
+    (asks for the eli password, reloads both backend daemons, kickstarts the tunnel agent, waits, then prints both health codes).
   </div>
 
   <div class="foot"><span>Harcourts AI Apps: Operator Handbook</span><span>Page 5</span></div>
@@ -519,13 +516,13 @@ bash ~/srv/harcourts-listings/scripts/launchd/keepwarm.sh \
 
   <h3>A backend or tunnel is down (NET-01, or health checks not 200)</h3>
   <pre><span class="c"># See what is actually running:</span>
-pgrep -fl uvicorn ; pgrep -fl "ngrok|cloudflared"
-<span class="c"># Reload all four service daemons (asks for eli password):</span>
+pgrep -fl uvicorn ; pgrep -fl "cloudflared tunnel"
+<span class="c"># Reload the backend daemons + tunnel agent (asks for eli password):</span>
 sudo bash ~/srv/recover.sh
 <span class="c"># It waits, then prints both health codes. Want 200 and 200.</span></pre>
 
   <h3>Neo rebooted (power cut, update)</h3>
-  <p>Everything restarts on its own: the four service daemons come up at boot. Two things to verify after any reboot:</p>
+  <p>The backend daemons come up at boot on their own. The tunnel agent (<code>com.harcourts.neo.tunnel</code>) and keep-warm start when eli logs in at the desk, which Neo needs anyway for token refresh. Three things to verify after any reboot:</p>
   <pre>stat -f "%Su" /dev/console          <span class="c"># someone must log Neo back in as eli at the desk</span>
 tail -2 ~/srv/harcourts-listings/logs/keepwarm.log   <span class="c"># next run should say "ok: pong"</span></pre>
   <p>If nobody logs the desktop back in as eli, the apps still run, but the token refresh is dead and AUTH-01 will arrive within hours.</p>

@@ -13,7 +13,7 @@ echo "$HEALTH" | grep -q '"ok":true' && BE=ok || BE=DOWN
 CONSOLE=$(stat -f "%Su" /dev/console 2>/dev/null || echo "?")
 
 # Tunnel
-pgrep -f ngrok >/dev/null && TUN=up || TUN=DOWN
+pgrep -f "cloudflared tunnel" >/dev/null && TUN=up || TUN=DOWN
 
 if [ "$BE" != "ok" ] || [ "$CONSOLE" != "eli" ] || [ "$TUN" != "up" ]; then
   echo "$TS ALERT backend=$BE console=$CONSOLE tunnel=$TUN" >> "$LOG"
